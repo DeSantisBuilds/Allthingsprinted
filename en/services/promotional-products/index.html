@@ -23,7 +23,7 @@
   <meta property="og:image:alt" content="All Things Printed">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="../../../assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../css/styles.css?v=8f3c376799">
+  <link rel="stylesheet" href="../../../css/styles.css?v=123b236443">
   <noscript><link rel="stylesheet" href="../../../css/nojs.css?v=23a8d3347e"></noscript>
   <link rel="icon" type="image/png" href="../../../assets/images/favicon.png?v=09841c2985">
   <link rel="apple-touch-icon" href="../../../assets/images/apple-touch-icon.png?v=0455089f7e">
@@ -41,7 +41,7 @@
       </a>
       <div class="header-actions">
         <a class="lang-switch" href="../../../services/produits-promotionnels/" hreflang="fr-CA" lang="fr-CA">FR<span class="visually-hidden"> – Version française</span></a>
-        <a class="btn btn-sm btn-primary header-cta" href="#soumission">Free quote</a>
+        <a class="btn btn-sm btn-primary header-cta" href="#formulaire">Free quote</a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
           <span class="nav-toggle-bar" aria-hidden="true"></span>
           <span class="visually-hidden">Menu</span>
@@ -50,10 +50,9 @@
       <nav id="site-nav" class="site-nav" aria-label="Main">
         <ul>
           <li><a href="../../#services">Services</a></li>
-          <li><a href="../../#realisations">Our work</a></li>
           <li><a href="../../#clientele">Who we serve</a></li>
           <li><a href="../../#faq">FAQ</a></li>
-          <li><a href="../../#soumission">Contact</a></li>
+          <li><a href="../../#coordonnees">Contact</a></li>
         </ul>
       </nav>
     </div>
@@ -72,10 +71,10 @@
               <h1 id="hero-title" class="service-h1"><span class="overprint overprint-sm" data-text="Promotional products in Montreal"><span class="ov-text" data-text="Promotional products in Montreal">Promotional products in Montreal</span></span></h1>
               <p class="lead">Customized merchandise that keeps your brand in front of clients, employees and guests.</p>
               <div class="hero-actions">
-                <a class="btn btn-primary btn-lg" href="#soumission" data-service="promo">Request a free quote</a>
+                <a class="btn btn-primary btn-lg" href="#formulaire" data-service="promo">Free quote</a>
                 <a class="btn btn-outline btn-lg" href="tel:+15148151829">Call (514) 815-1829</a>
               </div>
-              <ul class="trust-chips" role="list"><li>Visual mockup included</li><li>Typical turnaround: 10 to 15 business days</li><li>Greater Montreal</li><li>Mon–Sat, 9&nbsp;a.m.–5&nbsp;p.m.</li></ul>
+              <ul class="trust-chips" role="list"><li>Reply within 1 business day</li><li>Visual mockup included</li><li>Typical turnaround: 10 to 15 business days</li><li>Greater Montreal</li></ul>
             </div>
             <div class="hero-art hero-art-icon" aria-hidden="true"><div class="swatch swatch-c"></div><div class="swatch swatch-m"></div><div class="swatch swatch-y"></div><div class="hero-tile"><svg class="hero-icon icon-stroke" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 18 H40 V42 H8 Z M5 11 H43 V18 H5 Z M24 11 V42 M24 11 C18 3 10 6 14 11 M24 11 C30 3 38 6 34 11"/></svg></div></div>
           </div>
@@ -94,7 +93,7 @@
         <div class="svc-detail-copy">
           <h2 id="details-title" class="section-title">The service at a glance</h2>
           <p>Product availability varies by project: tell us what you’re looking for, the quantity and your date, and we’ll confirm the options.</p>
-          <a class="btn btn-primary" href="#soumission" data-service="promo">Get a quote for this service</a>
+          <a class="btn btn-primary" href="#formulaire" data-service="promo">Free quote</a>
         </div>
         <div class="svc-lists">
           <div class="svc-list-card ink-y">
@@ -108,10 +107,10 @@
         </div>
       </div>
     </section>
-    <section id="realisations" class="section section-work" aria-labelledby="realisations-title">
+    <section id="realisations" class="section section-work section-work-slim" aria-labelledby="realisations-title">
       <div class="container">
         <div class="section-head section-head-row">
-          <h2 id="realisations-title" class="section-title">Our work</h2>
+          <h2 id="realisations-title" class="section-title">Recent projects on Instagram</h2>
           
         </div>
         <div class="ig-panel">
@@ -127,7 +126,7 @@
           <h2 id="clientele-title" class="section-title">Who it’s for</h2>
           <p class="section-intro">From smaller custom projects to larger commercial orders, subject to production requirements.</p>
         </div>
-        <ul class="audiences" role="list">
+        <ul class="audiences audiences-3" role="list">
           <li><h3>Corporate clients</h3><p>Professional employee apparel, corporate gifts and branded merchandise.</p></li>
           <li><h3>Small and medium businesses</h3><p>Uniforms, branded apparel, signage and promotional materials.</p></li>
           <li><h3>Events and organizations</h3><p>Weddings, tournaments, fundraisers, community and corporate events.</p></li>
@@ -191,102 +190,124 @@
       </div>
     </section>
     <section id="soumission" class="section section-dark" aria-labelledby="soumission-title">
-      <div class="container contact">
-        <div class="contact-info">
+      <div class="container">
+        <div class="section-head">
           <h2 id="soumission-title" class="section-title">Request your quote</h2>
-          <p>Call, text or fill in the form. You don’t need to know the material, method or file format: we’ll guide you.</p>
-          <dl class="contact-list">
+          <p class="section-intro">Fill in the form, call or text. You don’t need to know the material, method or file format: we’ll guide you.</p>
+        </div>
+        <div class="contact">
+          <div id="formulaire" class="quote-card">
+            <span class="crop crop-tl" aria-hidden="true"></span>
+            <span class="crop crop-tr" aria-hidden="true"></span>
+            <span class="crop crop-bl" aria-hidden="true"></span>
+            <span class="crop crop-br" aria-hidden="true"></span>
+            <div class="quote-body" data-form-view>
+              <h3>Free quote</h3>
+              <p class="form-intro">Reply within 1 business day. Your request is sent to us directly.</p>
+              <form id="lead-form" class="quote-form" action="https://formsubmit.co/info@allthingsprinted.ca" method="POST" novalidate>
+                <input type="hidden" name="_subject" value="New lead - All Things Printed website">
+                <input type="hidden" name="_cc" value="5148151829@txt.bell.ca">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="Language" value="English">
+                <input type="hidden" name="Page" value="https://allthingsprinted.ca/en/services/promotional-products/">
+                <div class="hp-field" aria-hidden="true">
+                  <label for="q-honey">Leave this field empty</label>
+                  <input id="q-honey" name="_honey" type="text" tabindex="-1" autocomplete="off">
+                </div>
+                <p id="form-added" class="form-added" role="status" hidden></p>
+                <fieldset class="field segmented">
+                  <legend>Request type</legend>
+                  <label><input type="radio" name="Request type" value="New request" checked> <span>New request</span></label>
+                  <label><input type="radio" name="Request type" value="Reorder (same as before)"> <span>Reorder (same as before)</span></label>
+                </fieldset>
+                <div class="field">
+                  <label for="q-name">Name <span aria-hidden="true">*</span></label>
+                  <input id="q-name" name="Name" type="text" autocomplete="name" required aria-describedby="q-name-err">
+                  <p id="q-name-err" class="field-error" hidden></p>
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="q-phone">Phone <span aria-hidden="true">*</span></label>
+                    <input id="q-phone" name="Phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="q-phone-err">
+                    <p id="q-phone-err" class="field-error" hidden></p>
+                  </div>
+                  <div class="field">
+                    <label for="q-email">Email <span aria-hidden="true">*</span></label>
+                    <input id="q-email" name="email" type="email" autocomplete="email" required aria-describedby="q-email-err">
+                    <p id="q-email-err" class="field-error" hidden></p>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="q-service">Service</label>
+                  <select id="q-service" name="Service">
+                <option value="" data-key="">— Choose a service —</option>
+                <option value="Custom apparel" data-key="apparel">Custom apparel</option>
+                <option value="DTF printing" data-key="dtf">DTF printing</option>
+                <option value="Embroidery" data-key="embroidery">Embroidery</option>
+                <option value="Vinyl lettering" data-key="vinyl">Vinyl lettering</option>
+                <option value="Signage" data-key="signage">Signage</option>
+                <option value="Promotional products" data-key="promo" selected>Promotional products</option>
+                <option value="Event printing" data-key="events">Event printing</option>
+                <option value="Graphic design" data-key="design">Graphic design</option>
+                <option value="Other / not sure" data-key="other">Other / not sure</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="q-artwork">Your artwork (logo, design)</label>
+                  <select id="q-artwork" name="Artwork" aria-describedby="q-artwork-hint">
+                <option value="">— Choose —</option>
+                <option>I have a vector file (AI, EPS, SVG, PDF)</option>
+                <option>I have another file (JPG, PNG…)</option>
+                <option>I need help creating a design</option>
+                <option>Not sure</option>
+                  </select>
+                  <p id="q-artwork-hint" class="hint">A vector file is a designer’s file (AI, EPS, SVG or PDF). Not sure? Choose “Not sure”.</p>
+                </div>
+                <div class="field">
+                  <label for="q-details">Project details <span aria-hidden="true">*</span></label>
+                  <textarea id="q-details" name="Details" rows="5" required placeholder="Product, quantity, sizes, colours, date needed. For a reorder, describe the previous order." aria-describedby="q-details-err"></textarea>
+                  <p id="q-details-err" class="field-error" hidden></p>
+                </div>
+                <p class="hint"><strong>Already a customer?</strong> Choose “Reorder” and describe your previous order.</p>
+                <p class="hint">Your information is used only to respond to your request. <a href="../../privacy">Privacy policy</a></p>
+                <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+                <button class="btn btn-primary btn-lg btn-block" type="submit">Send my request</button>
+              </form>
+            </div>
+            <div class="thanks" data-thanks hidden>
+              <h3 tabindex="-1" data-thanks-title>Thank you!</h3>
+              <p class="thanks-text">We received your request and will reply within 1 business day.</p>
+              <p class="thanks-next"><strong>Next step: send your logo.</strong> Attach your file to the email that opens; you can review it before sending.</p>
+              <a class="btn btn-primary btn-lg btn-block" href="mailto:info@allthingsprinted.ca?subject=Artwork%20for%20my%20quote%20request" data-logo-mailto>Email my logo</a>
+              <button type="button" class="btn-text" data-new-request>Send another request</button>
+            </div>
+          </div>
+
+          <div id="coordonnees" class="contact-info">
+            <h3 class="contact-title">Contact details</h3>
+            <dl class="contact-list">
             <div><dt>Phone</dt><dd><a href="tel:+15148151829">(514) 815-1829</a></dd></div>
             <div><dt>Text</dt><dd><a href="sms:+15148151829">(514) 815-1829</a></dd></div>
             <div><dt>Email</dt><dd><a href="mailto:info@allthingsprinted.ca">info@allthingsprinted.ca</a></dd></div>
             <div><dt>Service area</dt><dd>Greater Montreal</dd></div>
             <div><dt>Hours</dt><dd>Monday to Saturday, 9&nbsp;a.m. to 5&nbsp;p.m.</dd></div>
             <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/allthingsprintedinc/">@allthingsprintedinc</a></dd></div>
-          </dl>
-          <div class="contact-buttons">
-            <a class="btn btn-outline-light" href="tel:+15148151829">Call (514) 815-1829</a>
-            <a class="btn btn-outline-light" href="sms:+15148151829">Text (514) 815-1829</a>
-          </div>
-          <div class="artwork-box">
-            <h3>Sending your logo</h3>
-            <ol>
+            </dl>
+            <div class="contact-buttons">
+              <a class="btn btn-outline-light" href="tel:+15148151829">Call (514) 815-1829</a>
+              <a class="btn btn-outline-light" href="sms:+15148151829">Text (514) 815-1829</a>
+            </div>
+            <div class="artwork-box">
+              <h3>Sending your logo</h3>
+              <ol>
               <li>Send the form first.</li>
               <li>Then email info@allthingsprinted.ca with your file attached and your name in the subject.</li>
               <li>Best: a vector file (AI, EPS, SVG, PDF). Other files can be adjusted for a fee.</li>
-            </ol>
-            <a class="btn btn-sm btn-yellow" href="mailto:info@allthingsprinted.ca?subject=Artwork%20for%20my%20quote%20request">Email my logo</a>
+              </ol>
+              <a class="btn btn-sm btn-yellow" href="mailto:info@allthingsprinted.ca?subject=Artwork%20for%20my%20quote%20request">Email my logo</a>
+            </div>
           </div>
-        </div>
-
-        <div class="quote-card">
-          <span class="crop crop-tl" aria-hidden="true"></span>
-          <span class="crop crop-tr" aria-hidden="true"></span>
-          <span class="crop crop-bl" aria-hidden="true"></span>
-          <span class="crop crop-br" aria-hidden="true"></span>
-          <h3>Free quote</h3>
-          <p class="form-intro">Your request is sent to us directly.</p>
-          <form id="lead-form" class="quote-form" action="https://formsubmit.co/info@allthingsprinted.ca" method="POST" novalidate>
-            <input type="hidden" name="_subject" value="New lead - All Things Printed website">
-            <input type="hidden" name="_cc" value="5148151829@txt.bell.ca">
-            <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="_captcha" value="false">
-            <input type="hidden" name="Language" value="English">
-            <input type="hidden" name="Page" value="https://allthingsprinted.ca/en/services/promotional-products/">
-            <div class="hp-field" aria-hidden="true">
-              <label for="q-honey">Leave this field empty</label>
-              <input id="q-honey" name="_honey" type="text" tabindex="-1" autocomplete="off">
-            </div>
-            <fieldset class="field segmented">
-              <legend>Request type</legend>
-              <label><input type="radio" name="Request type" value="New request" checked> <span>New request</span></label>
-              <label><input type="radio" name="Request type" value="Reorder"> <span>Reorder</span></label>
-            </fieldset>
-            <div class="field">
-              <label for="q-name">Name <span aria-hidden="true">*</span></label>
-              <input id="q-name" name="Name" type="text" autocomplete="name" required>
-            </div>
-            <div class="field-row">
-              <div class="field">
-                <label for="q-phone">Phone <span aria-hidden="true">*</span></label>
-                <input id="q-phone" name="Phone" type="tel" autocomplete="tel" required>
-              </div>
-              <div class="field">
-                <label for="q-email">Email <span aria-hidden="true">*</span></label>
-                <input id="q-email" name="email" type="email" autocomplete="email" required>
-              </div>
-            </div>
-            <div class="field">
-              <label for="q-service">Service</label>
-              <select id="q-service" name="Service">
-                  <option value="Custom apparel" data-key="apparel">Custom apparel</option>
-                  <option value="DTF printing" data-key="dtf">DTF printing</option>
-                  <option value="Embroidery" data-key="embroidery">Embroidery</option>
-                  <option value="Vinyl lettering" data-key="vinyl">Vinyl lettering</option>
-                  <option value="Signage" data-key="signage">Signage</option>
-                  <option value="Promotional products" data-key="promo" selected>Promotional products</option>
-                  <option value="Event printing" data-key="events">Event printing</option>
-                  <option value="Graphic design" data-key="design">Graphic design</option>
-                <option value="Other / not sure" data-key="other">Other / not sure</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="q-artwork">Your artwork</label>
-              <select id="q-artwork" name="Artwork">
-                <option>I have a vector file (AI, EPS, SVG, PDF)</option>
-                <option>I have another file (JPG, PNG…)</option>
-                <option>I need help creating a design</option>
-                <option>No artwork yet</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="q-details">Project details <span aria-hidden="true">*</span></label>
-              <textarea id="q-details" name="Details" rows="5" required placeholder="Product, quantity, sizes, colours, date needed. For a reorder, describe the previous order."></textarea>
-            </div>
-            <p class="hint"><strong>Already a customer?</strong> Choose “Reorder” and describe your previous order.</p>
-            <p class="hint">Your information is used only to respond to your request. <a href="../../privacy">Privacy policy</a></p>
-            <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
-            <button class="btn btn-primary btn-lg btn-block" type="submit">Send my request</button>
-          </form>
         </div>
       </div>
     </section>
@@ -337,8 +358,8 @@
   <nav class="mobile-bar" aria-label="Quick contact">
     <a href="tel:+15148151829"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1Z"/></svg>Call</a>
     <a href="sms:+15148151829"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2Z"/></svg>Text</a>
-    <a class="mobile-bar-cta" href="#soumission">Get a quote</a>
+    <a class="mobile-bar-cta" href="#formulaire">Free quote</a>
   </nav>
-  <script src="../../../js/main.js?v=703abdc901" defer></script>
+  <script src="../../../js/main.js?v=c92d106587" defer></script>
 </body>
 </html>

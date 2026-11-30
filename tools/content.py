@@ -32,12 +32,14 @@ FACTS = {
         "hours": "Du lundi au samedi, de 9&nbsp;h à 17&nbsp;h",
         "hours_short": "Lun.–sam., 9&nbsp;h–17&nbsp;h",
         "area": "Grand Montréal",
+        "reply": "Réponse en 1 jour ouvrable",
     },
     "en": {
         "turnaround": "10 to 15 business days",
         "hours": "Monday to Saturday, 9&nbsp;a.m. to 5&nbsp;p.m.",
         "hours_short": "Mon–Sat, 9&nbsp;a.m.–5&nbsp;p.m.",
         "area": "Greater Montreal",
+        "reply": "Reply within 1 business day",
     },
 }
 
@@ -98,8 +100,8 @@ FAQ_BANK = {
         "en": ("How do I send you my logo?", "Send your request with the form first, then email info@allthingsprinted.ca with your file attached and your name in the subject. No file yet? Choose “I need help” in the form."),
     },
     "reorder": {
-        "fr": ("Comment recommander le même article&nbsp;?", "Choisissez «&nbsp;Recommande&nbsp;» dans le formulaire et décrivez votre commande précédente (produit, date approximative). Cela nous aide à préparer votre soumission plus rapidement."),
-        "en": ("How do I reorder the same item?", "Choose “Reorder” in the form and describe your previous order (product, approximate date). It helps us prepare your quote faster."),
+        "fr": ("Comment recommander le même article&nbsp;?", "Choisissez «&nbsp;Renouveler une commande&nbsp;» dans le formulaire et décrivez votre commande précédente (produit, date approximative). Cela nous aide à préparer votre soumission plus rapidement."),
+        "en": ("How do I reorder the same item?", "Choose “Reorder (same as before)” in the form and describe your previous order (product, approximate date). It helps us prepare your quote faster."),
     },
 }
 
@@ -154,7 +156,7 @@ SERVICES = [
         "slug": {"fr": "impression-dtf", "en": "dtf-printing"},
         "fr": {
             "name": "Impression DTF",
-            "card": "Graphiques détaillés et multicolores sur vos vêtements.",
+            "card": "Direct sur film : graphiques détaillés et multicolores sur vos vêtements.",
             "h1": "Impression DTF à Montréal",
             "title": "Impression DTF sur vêtements à Montréal | All Things Printed",
             "desc": "Impression DTF (direct sur film) pour des designs détaillés et multicolores sur t-shirts, kangourous et vêtements d’équipe. Grand Montréal.",
@@ -169,7 +171,7 @@ SERVICES = [
         },
         "en": {
             "name": "DTF printing",
-            "card": "Detailed, multicolour graphics on your garments.",
+            "card": "Direct-to-film: detailed, multicolour graphics on your garments.",
             "h1": "DTF printing in Montreal",
             "title": "DTF Printing on Apparel in Montreal | All Things Printed",
             "desc": "DTF (direct-to-film) printing for detailed, multicolour designs on T-shirts, hoodies and team apparel in Greater Montreal.",

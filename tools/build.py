@@ -110,8 +110,8 @@ def fingerprint():
 T = {
     "fr": {
         "skip": "Passer au contenu principal", "menu": "Menu", "nav_label": "Principal",
-        "nav": [("services", "Services"), ("realisations", "Réalisations"), ("clientele", "Clientèle"), ("faq", "FAQ"), ("soumission", "Contact")],
-        "cta": "Soumission gratuite", "cta_long": "Demander une soumission gratuite",
+        "nav": [("services", "Services"), ("realisations", "Réalisations"), ("clientele", "Clientèle"), ("faq", "FAQ"), ("coordonnees", "Contact")],
+        "cta": "Soumission gratuite", "cta_long": "Soumission gratuite",
         "call": "Appeler", "call_long": "Appeler le " + C.SITE["phone_fr"], "text": "Texter", "text_long": "Texter le " + C.SITE["phone_fr"],
         "switch": "EN", "switch_hidden": " – English version", "switch_lang": "en-CA",
         "home": "Accueil", "services": "Services",
@@ -123,8 +123,8 @@ T = {
     },
     "en": {
         "skip": "Skip to main content", "menu": "Menu", "nav_label": "Main",
-        "nav": [("services", "Services"), ("realisations", "Our work"), ("clientele", "Who we serve"), ("faq", "FAQ"), ("soumission", "Contact")],
-        "cta": "Free quote", "cta_long": "Request a free quote",
+        "nav": [("services", "Services"), ("realisations", "Our work"), ("clientele", "Who we serve"), ("faq", "FAQ"), ("coordonnees", "Contact")],
+        "cta": "Free quote", "cta_long": "Free quote",
         "call": "Call", "call_long": "Call " + C.SITE["phone_en"], "text": "Text", "text_long": "Text " + C.SITE["phone_en"],
         "switch": "FR", "switch_hidden": " – Version française", "switch_lang": "fr-CA",
         "home": "Home", "services": "Services",
@@ -244,10 +244,10 @@ def header(ctx, pid):
     on_home = pid == "home"
     nav = "\n".join(
         '          <li><a href="%s">%s</a></li>' % (ctx.here(a) if on_home else ctx.page("home", anchor=a), l)
-        for a, l in t["nav"])
+        for a, l in t["nav"] if a != "realisations" or C.PORTFOLIO)
     switch = '<a class="lang-switch" href="%s" hreflang="%s" lang="%s">%s<span class="visually-hidden">%s</span></a>' % (
         switch_href, t["switch_lang"], t["switch_lang"], t["switch"], t["switch_hidden"])
-    quote_href = "#soumission" if pid and pid != "privacy" else ctx.page("home", anchor="soumission")
+    quote_href = "#formulaire" if pid and pid != "privacy" else ctx.page("home", anchor="formulaire")
     logo = ('<picture><source type="image/webp" srcset="%s 1x, %s 2x"><img src="%s" srcset="%s 1x, %s 2x" alt="" width="91" height="48"></picture>' % (
         ctx.asset("assets/images/logo-mark-light.webp"), ctx.asset("assets/images/logo-mark-light-2x.webp"),
         ctx.asset("assets/images/logo-mark-light.png"), ctx.asset("assets/images/logo-mark-light.png"), ctx.asset("assets/images/logo-mark-light-2x.png")))
@@ -287,14 +287,14 @@ def header(ctx, pid):
 
 def sticky_bar(ctx, has_form):
     t = T[ctx.lang]
-    quote = "#soumission" if has_form else ctx.page("home", anchor="soumission")
+    quote = "#formulaire" if has_form else ctx.page("home", anchor="formulaire")
     return """  <nav class="mobile-bar" aria-label="%s">
     <a href="tel:%s"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1Z"/></svg>%s</a>
     <a href="sms:%s"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2Z"/></svg>%s</a>
     <a class="mobile-bar-cta" href="%s">%s</a>
   </nav>
 """ % ("Contact rapide" if ctx.lang == "fr" else "Quick contact", C.SITE["phone_e164"], t["call"], C.SITE["phone_e164"], t["text"], quote,
-       "Soumission" if ctx.lang == "fr" else "Get a quote")
+       "Soumission" if ctx.lang == "fr" else "Free quote")
 
 
 def footer(ctx, pid):
@@ -369,8 +369,8 @@ def hero_art(ctx, kind):
 
 def chips(ctx):
     f = C.FACTS[ctx.lang]
-    items = (["Maquette visuelle incluse", "Délai habituel&nbsp;: " + f["turnaround"], f["area"], f["hours_short"]] if ctx.lang == "fr"
-             else ["Visual mockup included", "Typical turnaround: " + f["turnaround"], f["area"], f["hours_short"]])
+    items = ([f["reply"], "Maquette visuelle incluse", "Délai habituel&nbsp;: " + f["turnaround"], f["area"]] if ctx.lang == "fr"
+             else [f["reply"], "Visual mockup included", "Typical turnaround: " + f["turnaround"], f["area"]])
     return '<ul class="trust-chips" role="list">%s</ul>' % "".join("<li>%s</li>" % i for i in items)
 
 
@@ -385,7 +385,7 @@ def seasonal(ctx):
     return """    <aside class="seasonal" aria-label="%s">
       <div class="container seasonal-inner">%s
         <p><strong>%s</strong> %s</p>
-        <a class="btn btn-sm btn-yellow" href="#soumission" data-service="%s">%s</a>
+        <a class="btn btn-sm btn-yellow" href="#formulaire" data-service="%s">%s</a>
       </div>
     </aside>
 """ % ("Promotion saisonnière" if ctx.lang == "fr" else "Seasonal promotion", note, title, text, s["service"], cta)
@@ -412,7 +412,7 @@ def garment_rail(ctx, title_id="products-title", with_head=True):
     items = []
     for g in C.GARMENTS:
         svg = GARMENT_SVG[g["key"]]
-        items.append("""            <li class="product %s"><a class="product-link" href="#soumission" data-product="%s" data-service="apparel">
+        items.append("""            <li class="product %s"><a class="product-link" href="#formulaire" data-product="%s" data-service="apparel">
               <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">%s</svg>
               <span class="product-name">%s</span></a>
             </li>""" % (g["ink"], esc(g[ctx.lang]), svg, g[ctx.lang]))
@@ -440,6 +440,9 @@ def garment_rail(ctx, title_id="products-title", with_head=True):
 def portfolio(ctx, shots, service=None, section_id="realisations", title=None):
     lang = ctx.lang
     real = [p for p in C.PORTFOLIO if service is None or p.get("service") == service]
+    has_cards = bool(real) or ctx.mode == "preview"
+    if not has_cards:
+        title = "Projets récents sur Instagram" if lang == "fr" else "Recent projects on Instagram"
     title = title or ("Nos réalisations" if lang == "fr" else "Our work")
     ig_text = ("Voyez nos projets récents sur Instagram." if lang == "fr" else "See our recent projects on Instagram.")
     ig = """<a class="ig-card" href="%s">
@@ -466,7 +469,7 @@ def portfolio(ctx, shots, service=None, section_id="realisations", title=None):
           <div><h3>%s</h3><p>%s</p></div>
           <a class="btn btn-yellow" href="%s">%s</a>
         </div>""" % (C.SITE["instagram_handle"], ig_text, C.SITE["instagram"], "Voir sur Instagram" if lang == "fr" else "View on Instagram")
-    return """    <section id="%s" class="section section-work" aria-labelledby="%s-title">
+    return """    <section id="%s" class="section section-work%s" aria-labelledby="%s-title">
       <div class="container">
         <div class="section-head section-head-row">
           <h2 id="%s-title" class="section-title">%s</h2>
@@ -475,7 +478,7 @@ def portfolio(ctx, shots, service=None, section_id="realisations", title=None):
         %s
       </div>
     </section>
-""" % (section_id, section_id, section_id, title, head_extra, body)
+""" % (section_id, "" if cards else " section-work-slim", section_id, section_id, title, head_extra, body)
 
 
 def industries(ctx, keys, title=None):
@@ -490,12 +493,12 @@ def industries(ctx, keys, title=None):
           <h2 id="clientele-title" class="section-title">%s</h2>
           <p class="section-intro">%s</p>
         </div>
-        <ul class="audiences" role="list">
+        <ul class="audiences audiences-%d" role="list">
 %s
         </ul>
       </div>
     </section>
-""" % (title, intro, items)
+""" % (title, intro, len(keys), items)
 
 
 def process(ctx):
@@ -549,25 +552,31 @@ def quote_section(ctx, default_service=None):
     fr = lang == "fr"
     f = C.FACTS[lang]
     phone = C.SITE["phone_fr"] if fr else C.SITE["phone_en"]
-    opts = "\n".join('                  <option value="%s" data-key="%s"%s>%s</option>' % (
+    opts = "\n".join('                <option value="%s" data-key="%s"%s>%s</option>' % (
         esc(SVC[k][lang]["name"]), k, " selected" if k == default_service else "", SVC[k][lang]["name"]) for k in C.FORM_SERVICES)
+    choose_svc = "— Choisir un service —" if fr else "— Choose a service —"
     other_opt = "Autre / je ne sais pas" if fr else "Other / not sure"
     mail_subject = ("Visuel pour ma demande de soumission" if fr else "Artwork for my quote request")
     page_url = abs_url(ctx.cur)
     L = {
         "title": "Demandez votre soumission" if fr else "Request your quote",
-        "intro": ("Appelez, textez ou remplissez le formulaire. Pas besoin de connaître le matériau, la technique ou le format de fichier&nbsp;: nous vous guidons."
-                  if fr else "Call, text or fill in the form. You don’t need to know the material, method or file format: we’ll guide you."),
+        "intro": ("Remplissez le formulaire, appelez ou textez. Pas besoin de connaître le matériau, la technique ou le format de fichier&nbsp;: nous vous guidons."
+                  if fr else "Fill in the form, call or text. You don’t need to know the material, method or file format: we’ll guide you."),
         "form_title": "Soumission gratuite" if fr else "Free quote",
-        "form_intro": "Votre demande nous est envoyée directement." if fr else "Your request is sent to us directly.",
+        "form_intro": (f["reply"] + ". Votre demande nous est envoyée directement." if fr
+                       else f["reply"] + ". Your request is sent to us directly."),
         "type": "Type de demande" if fr else "Request type", "n_type": "Type de demande" if fr else "Request type",
-        "type_new": "Nouvelle demande" if fr else "New request", "type_re": "Recommande" if fr else "Reorder",
+        "type_new": "Nouvelle demande" if fr else "New request",
+        "type_re": "Renouveler une commande" if fr else "Reorder (same as before)",
         "name": "Nom" if fr else "Name", "phone": "Téléphone" if fr else "Phone", "email": "Courriel" if fr else "Email",
-        "service": "Service", "art": "Votre visuel" if fr else "Your artwork", "n_art": "Visuel" if fr else "Artwork",
-        "art_opts": (["J’ai un fichier vectoriel (AI, EPS, SVG, PDF)", "J’ai un autre fichier (JPG, PNG…)", "J’ai besoin d’aide pour créer un design", "Pas encore de visuel"] if fr
-                     else ["I have a vector file (AI, EPS, SVG, PDF)", "I have another file (JPG, PNG…)", "I need help creating a design", "No artwork yet"]),
+        "service": "Service", "art": "Votre visuel (logo, design)" if fr else "Your artwork (logo, design)", "n_art": "Visuel" if fr else "Artwork",
+        "choose_art": "— Choisir —" if fr else "— Choose —",
+        "art_opts": (["J’ai un fichier vectoriel (AI, EPS, SVG, PDF)", "J’ai un autre fichier (JPG, PNG…)", "J’ai besoin d’aide pour créer un design", "Je ne sais pas"] if fr
+                     else ["I have a vector file (AI, EPS, SVG, PDF)", "I have another file (JPG, PNG…)", "I need help creating a design", "Not sure"]),
+        "art_hint": ("Un fichier vectoriel est un fichier de graphiste (AI, EPS, SVG ou PDF). Vous ne savez pas&nbsp;? Choisissez «&nbsp;Je ne sais pas&nbsp;»."
+                     if fr else "A vector file is a designer’s file (AI, EPS, SVG or PDF). Not sure? Choose “Not sure”."),
         "details": "Détails du projet" if fr else "Project details", "n_details": "Détails" if fr else "Details",
-        "details_ph": ("Produit, quantité, tailles, couleurs, date souhaitée. Pour une recommande, décrivez la commande précédente."
+        "details_ph": ("Produit, quantité, tailles, couleurs, date souhaitée. Pour renouveler une commande, décrivez la commande précédente."
                        if fr else "Product, quantity, sizes, colours, date needed. For a reorder, describe the previous order."),
         "privacy": ("Vos renseignements servent uniquement à répondre à votre demande." if fr else "Your information is used only to respond to your request."),
         "policy": "Politique de confidentialité" if fr else "Privacy policy",
@@ -582,8 +591,15 @@ def quote_section(ctx, default_service=None):
                       ["Send the form first.", "Then email " + C.SITE["email"] + " with your file attached and your name in the subject.",
                        "Best: a vector file (AI, EPS, SVG, PDF). Other files can be adjusted for a fee."]),
         "art_btn": "Envoyer mon logo par courriel" if fr else "Email my logo",
-        "reorder": ("<strong>Déjà client&nbsp;?</strong> Choisissez «&nbsp;Recommande&nbsp;» et décrivez votre commande précédente."
+        "reorder": ("<strong>Déjà client&nbsp;?</strong> Choisissez «&nbsp;Renouveler une commande&nbsp;» et décrivez votre commande précédente."
                     if fr else "<strong>Already a customer?</strong> Choose “Reorder” and describe your previous order."),
+        "thanks_title": "Merci&nbsp;!" if fr else "Thank you!",
+        "thanks_text": ("Votre demande est bien reçue. Nous vous répondrons d’ici 1 jour ouvrable." if fr
+                        else "We received your request and will reply within 1 business day."),
+        "thanks_next": ("<strong>Prochaine étape&nbsp;: envoyez votre logo.</strong> Joignez votre fichier au courriel qui s’ouvre; vous pourrez le relire avant l’envoi."
+                        if fr else "<strong>Next step: send your logo.</strong> Attach your file to the email that opens; you can review it before sending."),
+        "thanks_again": "Envoyer une autre demande" if fr else "Send another request",
+        "contact_title": "Coordonnées" if fr else "Contact details",
     }
     rows = [("Téléphone" if fr else "Phone", '<a href="tel:%s">%s</a>' % (C.SITE["phone_e164"], phone)),
             ("Texto" if fr else "Text", '<a href="sms:%s">%s</a>' % (C.SITE["phone_e164"], phone)),
@@ -597,91 +613,113 @@ def quote_section(ctx, default_service=None):
     from urllib.parse import quote as q
     mailto = "mailto:%s?subject=%s" % (C.SITE["email"], q(mail_subject))
     return """    <section id="soumission" class="section section-dark" aria-labelledby="soumission-title">
-      <div class="container contact">
-        <div class="contact-info">
+      <div class="container">
+        <div class="section-head">
           <h2 id="soumission-title" class="section-title">%(title)s</h2>
-          <p>%(intro)s</p>
-          <dl class="contact-list">
-%(contact)s
-          </dl>
-          <div class="contact-buttons">
-            <a class="btn btn-outline-light" href="tel:%(tel)s">%(call)s</a>
-            <a class="btn btn-outline-light" href="sms:%(tel)s">%(textb)s</a>
-          </div>
-          <div class="artwork-box">
-            <h3>%(art_title)s</h3>
-            <ol>
-%(art_steps)s
-            </ol>
-            <a class="btn btn-sm btn-yellow" href="%(mailto)s">%(art_btn)s</a>
-          </div>
+          <p class="section-intro">%(intro)s</p>
         </div>
-
-        <div class="quote-card">
-          <span class="crop crop-tl" aria-hidden="true"></span>
-          <span class="crop crop-tr" aria-hidden="true"></span>
-          <span class="crop crop-bl" aria-hidden="true"></span>
-          <span class="crop crop-br" aria-hidden="true"></span>
-          <h3>%(form_title)s</h3>
-          <p class="form-intro">%(form_intro)s</p>
-          <form id="lead-form" class="quote-form" action="%(action)s" method="POST" novalidate%(preview_attr)s>
-            <input type="hidden" name="_subject" value="%(subject)s">
-            <input type="hidden" name="_cc" value="%(cc)s">
-            <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="_captcha" value="false">
-            <input type="hidden" name="%(lang_field)s" value="%(lang_value)s">
-            <input type="hidden" name="%(page_field)s" value="%(page_url)s">
-            <div class="hp-field" aria-hidden="true">
-              <label for="q-honey">%(hp)s</label>
-              <input id="q-honey" name="_honey" type="text" tabindex="-1" autocomplete="off">
-            </div>
-            <fieldset class="field segmented">
-              <legend>%(type)s</legend>
-              <label><input type="radio" name="%(n_type)s" value="%(type_new)s" checked> <span>%(type_new)s</span></label>
-              <label><input type="radio" name="%(n_type)s" value="%(type_re)s"> <span>%(type_re)s</span></label>
-            </fieldset>
-            <div class="field">
-              <label for="q-name">%(name)s <span aria-hidden="true">*</span></label>
-              <input id="q-name" name="%(name)s" type="text" autocomplete="name" required>
-            </div>
-            <div class="field-row">
-              <div class="field">
-                <label for="q-phone">%(phone)s <span aria-hidden="true">*</span></label>
-                <input id="q-phone" name="%(phone)s" type="tel" autocomplete="tel" required>
-              </div>
-              <div class="field">
-                <label for="q-email">%(email)s <span aria-hidden="true">*</span></label>
-                <input id="q-email" name="email" type="email" autocomplete="email" required>
-              </div>
-            </div>
-            <div class="field">
-              <label for="q-service">%(service)s</label>
-              <select id="q-service" name="Service">
+        <div class="contact">
+          <div id="formulaire" class="quote-card">
+            <span class="crop crop-tl" aria-hidden="true"></span>
+            <span class="crop crop-tr" aria-hidden="true"></span>
+            <span class="crop crop-bl" aria-hidden="true"></span>
+            <span class="crop crop-br" aria-hidden="true"></span>
+            <div class="quote-body" data-form-view>
+              <h3>%(form_title)s</h3>
+              <p class="form-intro">%(form_intro)s</p>
+              <form id="lead-form" class="quote-form" action="%(action)s" method="POST" novalidate%(preview_attr)s>
+                <input type="hidden" name="_subject" value="%(subject)s">
+                <input type="hidden" name="_cc" value="%(cc)s">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="%(lang_field)s" value="%(lang_value)s">
+                <input type="hidden" name="%(page_field)s" value="%(page_url)s">
+                <div class="hp-field" aria-hidden="true">
+                  <label for="q-honey">%(hp)s</label>
+                  <input id="q-honey" name="_honey" type="text" tabindex="-1" autocomplete="off">
+                </div>
+                <p id="form-added" class="form-added" role="status" hidden></p>
+                <fieldset class="field segmented">
+                  <legend>%(type)s</legend>
+                  <label><input type="radio" name="%(n_type)s" value="%(type_new)s" checked> <span>%(type_new)s</span></label>
+                  <label><input type="radio" name="%(n_type)s" value="%(type_re)s"> <span>%(type_re)s</span></label>
+                </fieldset>
+                <div class="field">
+                  <label for="q-name">%(name)s <span aria-hidden="true">*</span></label>
+                  <input id="q-name" name="%(name)s" type="text" autocomplete="name" required aria-describedby="q-name-err">
+                  <p id="q-name-err" class="field-error" hidden></p>
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="q-phone">%(phone)s <span aria-hidden="true">*</span></label>
+                    <input id="q-phone" name="%(phone)s" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="q-phone-err">
+                    <p id="q-phone-err" class="field-error" hidden></p>
+                  </div>
+                  <div class="field">
+                    <label for="q-email">%(email)s <span aria-hidden="true">*</span></label>
+                    <input id="q-email" name="email" type="email" autocomplete="email" required aria-describedby="q-email-err">
+                    <p id="q-email-err" class="field-error" hidden></p>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="q-service">%(service)s</label>
+                  <select id="q-service" name="Service">
+                <option value="" data-key="">%(choose_svc)s</option>
 %(opts)s
                 <option value="%(other_opt)s" data-key="other">%(other_opt)s</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="q-artwork">%(art)s</label>
-              <select id="q-artwork" name="%(n_art)s">
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="q-artwork">%(art)s</label>
+                  <select id="q-artwork" name="%(n_art)s" aria-describedby="q-artwork-hint">
+                <option value="">%(choose_art)s</option>
 %(art_opts)s
-              </select>
+                  </select>
+                  <p id="q-artwork-hint" class="hint">%(art_hint)s</p>
+                </div>
+                <div class="field">
+                  <label for="q-details">%(details)s <span aria-hidden="true">*</span></label>
+                  <textarea id="q-details" name="%(n_details)s" rows="5" required placeholder="%(details_ph)s" aria-describedby="q-details-err"></textarea>
+                  <p id="q-details-err" class="field-error" hidden></p>
+                </div>
+                <p class="hint">%(reorder)s</p>
+                <p class="hint">%(privacy)s <a href="%(policy_href)s">%(policy)s</a></p>
+                <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+                <button class="btn btn-primary btn-lg btn-block" type="submit">%(send)s</button>
+              </form>
             </div>
-            <div class="field">
-              <label for="q-details">%(details)s <span aria-hidden="true">*</span></label>
-              <textarea id="q-details" name="%(n_details)s" rows="5" required placeholder="%(details_ph)s"></textarea>
+            <div class="thanks" data-thanks hidden>
+              <h3 tabindex="-1" data-thanks-title>%(thanks_title)s</h3>
+              <p class="thanks-text">%(thanks_text)s</p>
+              <p class="thanks-next">%(thanks_next)s</p>
+              <a class="btn btn-primary btn-lg btn-block" href="%(mailto)s" data-logo-mailto>%(art_btn)s</a>
+              <button type="button" class="btn-text" data-new-request>%(thanks_again)s</button>
             </div>
-            <p class="hint">%(reorder)s</p>
-            <p class="hint">%(privacy)s <a href="%(policy_href)s">%(policy)s</a></p>
-            <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
-            <button class="btn btn-primary btn-lg btn-block" type="submit">%(send)s</button>
-          </form>
+          </div>
+
+          <div id="coordonnees" class="contact-info">
+            <h3 class="contact-title">%(contact_title)s</h3>
+            <dl class="contact-list">
+%(contact)s
+            </dl>
+            <div class="contact-buttons">
+              <a class="btn btn-outline-light" href="tel:%(tel)s">%(call)s</a>
+              <a class="btn btn-outline-light" href="sms:%(tel)s">%(textb)s</a>
+            </div>
+            <div class="artwork-box">
+              <h3>%(art_title)s</h3>
+              <ol>
+%(art_steps)s
+              </ol>
+              <a class="btn btn-sm btn-yellow" href="%(mailto)s">%(art_btn)s</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 """ % dict(L, contact=contact, tel=C.SITE["phone_e164"], call=T[lang]["call_long"], textb=T[lang]["text_long"],
            art_steps=art_steps, mailto=esc(mailto), action=C.SITE["form_action"], cc=C.SITE["form_sms_cc"],
-           page_url=page_url, opts=opts, other_opt=other_opt, art_opts=art_opts, policy_href=ctx.page("privacy"),
+           page_url=page_url, opts=opts, choose_svc=choose_svc, other_opt=other_opt, art_opts=art_opts, policy_href=ctx.page("privacy"),
            preview_attr=' data-preview="true"' if ctx.mode == "preview" else "")
 
 
@@ -767,7 +805,7 @@ def render_home(ctx):
               <h1 id="hero-title"><span class="eyebrow">%(kicker)s</span> %(slogan)s</h1>
               <p class="lead"><strong class="tagline">%(tagline)s</strong> %(lead)s</p>
               <div class="hero-actions">
-                <a class="btn btn-primary btn-lg" href="#soumission">%(cta)s</a>
+                <a class="btn btn-primary btn-lg" href="#formulaire">%(cta)s</a>
                 <a class="btn btn-outline btn-lg" href="tel:%(tel)s">%(call)s</a>
               </div>
               %(chips)s
@@ -813,12 +851,11 @@ def render_home(ctx):
           <p class="about-lede">%s</p>
           <p>%s</p>
           <ul class="check-list" role="list">%s</ul>
-          <p class="about-tagline">%s</p>
         </div>
       </div>
     </section>
-""" % ("À propos" if fr else "About us", logo, about[0], about[1], "".join("<li>%s</li>" % c for c in creds), T[lang]["tagline"]))
-    body.append(faq(ctx, ["turnaround", "files", "mockup", "payment", "delivery", "artwork", "reorder"]))
+""" % ("À propos" if fr else "About us", logo, about[0], about[1], "".join("<li>%s</li>" % c for c in creds)))
+    body.append(faq(ctx, ["turnaround", "files", "mockup", "payment", "delivery", "reorder"]))
     body.append(quote_section(ctx))
     body.append("  </main>\n\n")
     body.append(footer(ctx, "home"))
@@ -857,7 +894,7 @@ def render_service(ctx, s):
               <h1 id="hero-title" class="service-h1">%(h1)s</h1>
               <p class="lead">%(lead)s</p>
               <div class="hero-actions">
-                <a class="btn btn-primary btn-lg" href="#soumission" data-service="%(key)s">%(cta)s</a>
+                <a class="btn btn-primary btn-lg" href="#formulaire" data-service="%(key)s">%(cta)s</a>
                 <a class="btn btn-outline btn-lg" href="tel:%(tel)s">%(call)s</a>
               </div>
               %(chips)s
@@ -879,7 +916,7 @@ def render_service(ctx, s):
         <div class="svc-detail-copy">
           <h2 id="details-title" class="section-title">%(about_title)s</h2>
 %(intro)s
-          <a class="btn btn-primary" href="#soumission" data-service="%(key)s">%(cta_svc)s</a>
+          <a class="btn btn-primary" href="#formulaire" data-service="%(key)s">%(cta_svc)s</a>
         </div>
         <div class="svc-lists">
           <div class="svc-list-card ink-%(ink)s">
@@ -896,7 +933,7 @@ def render_service(ctx, s):
 """ % {"crumbs": crumbs, "h1": overprint(d["h1"], "overprint overprint-sm"), "lead": d["lead"], "key": s["key"], "cta": T[lang]["cta_long"],
        "tel": C.SITE["phone_e164"], "call": T[lang]["call_long"], "chips": chips(ctx), "art": art,
        "about_title": ("Le service en bref" if fr else "The service at a glance"), "intro": intro,
-       "cta_svc": "Obtenir une soumission pour ce service" if fr else "Get a quote for this service",
+       "cta_svc": T[lang]["cta_long"],
        "ink": s["ink"], "opt_title": d["options_title"], "options": options, "apps_title": d["apps_title"], "apps": apps})
     if s.get("garments"):
         body.append(garment_rail(ctx))
